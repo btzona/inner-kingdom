@@ -12,6 +12,82 @@ export type Author = {
 
 export const authors: Author[] = [
   {
+    id: "bible",
+    name: "Core Bible Passages",
+    intro:
+      "These are the raw, contemplative, metaphysical stretches of the Bible, stripped of church rules and biography. They point to inward seeing, the kingdom already present, and union with God.",
+    passages: [
+      {
+        text: "Blessed are the poor in spirit, for theirs is the Kingdom of Heaven.",
+        source: "Matthew 5:3, World English Bible",
+      },
+      {
+        text: "Blessed are the pure in heart, for they shall see God.",
+        source: "Matthew 5:8, World English Bible",
+      },
+      {
+        text: "But you, when you pray, enter into your inner room, and having shut your door, pray to your Father who is in secret, and your Father who sees in secret will reward you openly.",
+        source: "Matthew 6:6, World English Bible",
+      },
+      {
+        text: "The lamp of the body is the eye. If therefore your eye is sound, your whole body will be full of light. But if your eye is evil, your whole body will be full of darkness. If therefore the light that is in you is darkness, how great is the darkness!",
+        source: "Matthew 6:22–23, World English Bible",
+      },
+      {
+        text: "Why are you anxious about clothing? Consider the lilies of the field, how they grow. They don’t toil, neither do they spin, yet I tell you that even Solomon in all his glory was not dressed like one of these.",
+        source: "Matthew 6:28–29, World English Bible",
+      },
+      {
+        text: "In the beginning was the Word, and the Word was with God, and the Word was God. The same was in the beginning with God. All things were made through him. Without him was not anything made that has been made. In him was life, and the life was the light of men. The light shines in the darkness, and the darkness hasn’t overcome it.",
+        source: "John 1:1–5, World English Bible",
+      },
+      {
+        text: "I and the Father are one.",
+        source: "John 10:30, World English Bible",
+      },
+      {
+        text: "In that day you will know that I am in my Father, and you in me, and I in you.",
+        source: "John 14:20, World English Bible",
+      },
+      {
+        text: "Being asked by the Pharisees when God’s Kingdom would come, he answered them, “God’s Kingdom doesn’t come with observation; neither will they say, ‘Look, here!’ or, ‘Look, there!’ for behold, God’s Kingdom is within you.”",
+        source: "Luke 17:20–21, World English Bible",
+      },
+      {
+        text: "The Kingdom of Heaven is like a grain of mustard seed, which a man took, and sowed in his field; which indeed is smaller than all seeds. But when it is grown, it is greater than the herbs, and becomes a tree, so that the birds of the air come and lodge in its branches.",
+        source: "Matthew 13:31–32, World English Bible",
+      },
+      {
+        text: "Again, the Kingdom of Heaven is like a man who is a merchant seeking fine pearls, who having found one pearl of great price, he went and sold all that he had, and bought it.",
+        source: "Matthew 13:45–46, World English Bible",
+      },
+      {
+        text: "“Vanity of vanities,” says the Preacher; “Vanity of vanities, all is vanity.”",
+        source: "Ecclesiastes 1:2, World English Bible",
+      },
+      {
+        text: "For everything there is a season, and a time for every purpose under heaven.",
+        source: "Ecclesiastes 3:1, World English Bible",
+      },
+      {
+        text: "and the dust returns to the earth as it was, and the spirit returns to God who gave it.",
+        source: "Ecclesiastes 12:7, World English Bible",
+      },
+      {
+        text: "Be still, and know that I am God. I will be exalted among the nations. I will be exalted in the earth.",
+        source: "Psalm 46:10, World English Bible",
+      },
+      {
+        text: "Where could I go from your Spirit? Or where could I flee from your presence? If I ascend up into heaven, you are there. If I make my bed in Sheol, behold, you are there! If I take the wings of the dawn, and settle in the uttermost parts of the sea; Even there your hand will lead me, and your right hand will hold me.",
+        source: "Psalm 139:7–10, World English Bible",
+      },
+      {
+        text: "We know and have believed the love which God has for us. God is love, and he who remains in love remains in God, and God remains in him.",
+        source: "1 John 4:16, World English Bible",
+      },
+    ],
+  },
+  {
     id: "tolstoy",
     name: "Leo Tolstoy",
     intro:

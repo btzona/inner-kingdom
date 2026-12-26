@@ -26,7 +26,7 @@ function visibleAuthors(filter: string): Author[] {
 
 function renderNav(filter: string): HTMLElement {
   const nav = document.createElement("nav");
-  nav.setAttribute("aria-label", "Authors");
+  nav.setAttribute("aria-label", "Sections");
 
   const heading = document.createElement("p");
   heading.textContent = "Jump to a section:";
@@ -94,7 +94,7 @@ function render(): void {
   title.textContent = "The Kingdom Within";
   const lead = document.createElement("p");
   lead.textContent =
-    "Quotes and short passages on the inward teachings of Jesus, gathered from six sources. The emphasis is direct seeing: the kingdom, the spark, and the true self as something to be recognized, not merely believed.";
+    "Quotes and short passages on the inward teachings of Jesus, gathered from six sources, with a section of core Bible passages. The emphasis is direct seeing: the kingdom, the spark, and the true self as something to be recognized, not merely believed.";
   header.append(title, lead);
   fragment.append(header, renderNav(filter));
 

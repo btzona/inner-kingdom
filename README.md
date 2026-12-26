@@ -1,13 +1,14 @@
 # The Kingdom Within
 
-A bare-bones starter site of quotes and short passages on the inward teachings of Jesus, drawn from six sources:
+A bare-bones starter site of quotes and short passages on the inward teachings of Jesus, drawn from six sources plus a section of core Bible passages:
 
-1. Leo Tolstoy
-2. Meister Eckhart
-3. Thomas Merton
-4. Paramahansa Yogananda
-5. The Gospel of Thomas
-6. The Gospel of Philip
+1. Core Bible Passages
+2. Leo Tolstoy
+3. Meister Eckhart
+4. Thomas Merton
+5. Paramahansa Yogananda
+6. The Gospel of Thomas
+7. The Gospel of Philip
 
 Quotes live in `src/data/authors.ts`. Add an author or passage there and the page will pick it up.
 
