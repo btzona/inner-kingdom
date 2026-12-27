@@ -13,9 +13,9 @@ export type LifeSection = {
 
 export const lifePage = {
   title: "Life, Abundantly",
-  kicker: "The fierce, full-life Jesus",
+  kicker: "Full, vibrant living",
   intro:
-    "For a long time Jesus looked like a soft comforter for people who were already broken. That picture is too small. The sayings below are about a life that is awake, trained, and fully used.",
+    "Jesus speaks here as a teacher of full, vibrant living. The sayings below are about joy, strength, resilience, and using what you were given.",
   sections: [
     {
       id: "full-life",
@@ -40,9 +40,9 @@ export const lifePage = {
     },
     {
       id: "fire",
-      title: "Fire and edge",
+      title: "Courage and clarity",
       framing:
-        "This is the part that cuts through comfort and habit. Waking up is not always gentle. A buried gift, left unused out of fear, is the thing that gets rebuked.",
+        "These sayings clear space. They ask for courage, honesty, and the willingness to use a gift instead of burying it.",
       quotes: [
         {
           text: "The Passover of the Jews was at hand, and Jesus went up to Jerusalem. He found in the temple those who sold oxen, sheep, and doves, and the changers of money sitting. He made a whip of cords, and threw all out of the temple, both the sheep and the oxen; and he poured out the changers’ money, and overthrew their tables. To those who sold the doves, he said, “Take these things out of here! Don’t make my Father’s house a marketplace!”",
@@ -51,7 +51,7 @@ export const lifePage = {
         {
           text: "Don’t think that I came to send peace on the earth. I didn’t come to send peace, but a sword.",
           source: "Matthew 10:34, World English Bible",
-          note: "Read here as a waking edge: the teaching cuts through settled comfort and habit.",
+          note: "Read here as a call to wake up and move through settled comfort and habit.",
         },
         {
           text: "“For it is like a man, going into another country, who called his own servants, and entrusted his goods to them. To one he gave five talents, to another two, to another one; to each according to his own ability. Then he went on his journey. Immediately he who received the five talents went and traded with them, and made another five talents. In the same way, he also who got the two gained another two. But he who received the one talent went away and dug in the earth, and hid his lord’s money. “Now after a long time the lord of those servants came, and reconciled accounts with them. He who received the five talents came and brought another five talents, saying, ‘Lord, you delivered to me five talents. Behold, I have gained another five talents besides them.’ “His lord said to him, ‘Well done, good and faithful servant. You have been faithful over a few things, I will set you over many things. Enter into the joy of your lord.’ “He also who got the two talents came and said, ‘Lord, you delivered to me two talents. Behold, I have gained another two talents besides them.’ “His lord said to him, ‘Well done, good and faithful servant. You have been faithful over a few things, I will set you over many things. Enter into the joy of your lord.’ “He also who had received the one talent came and said, ‘Lord, I knew you that you are a hard man, reaping where you did not sow, and gathering where you did not scatter. I was afraid, and went away and hid your talent in the earth. Behold, you have what is yours.’ “But his lord answered him, ‘You wicked and slothful servant. You knew that I reap where I didn’t sow, and gather where I didn’t scatter. You ought therefore to have deposited my money with the bankers, and at my coming I should have received back my own with interest. Take away therefore the talent from him, and give it to him who has the ten talents. For to everyone who has will be given, and he will have abundance, but from him who doesn’t have, even that which he has will be taken away. Throw out the unprofitable servant into the outer darkness, where there will be weeping and gnashing of teeth.’",
@@ -64,7 +64,7 @@ export const lifePage = {
       id: "resilience",
       title: "Resilience and mental attitude",
       framing:
-        "Ask. Keep looking. Knock. Do not hand tomorrow your whole nervous system. The stance is steady, not frantic.",
+        "Ask, keep looking, and knock. Meet today with a steady mind, and leave tomorrow its own work.",
       quotes: [
         {
           text: "Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you.",
@@ -88,7 +88,7 @@ export const lifePage = {
       id: "mystics",
       title: "The mystics go further",
       framing:
-        "The later readers do not soften this. They push the same demand inward: keep seeking until the search disturbs you, train the will, and face the fear instead of bargaining with it.",
+        "Later readers carry the same invitation inward: keep seeking, train the will, and meet fear with courage.",
       quotes: [
         {
           text: "Let him who seeks continue seeking until he finds. When he finds, he will become troubled. When he becomes troubled, he will be astonished, and he will rule over the All.",

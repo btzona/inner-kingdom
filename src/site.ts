@@ -9,7 +9,6 @@ type Post = {
   kicker: string;
   title: string;
   excerpt: string;
-  image?: "awakening" | "seed";
 };
 
 const root = document.querySelector<HTMLElement>("#app");
@@ -19,6 +18,9 @@ if (!root) {
 const app: HTMLElement = root;
 
 const page = document.body.dataset.page ?? "home";
+
+const dawnAlt =
+  "A young seed sprouting beside a misty lake at dawn";
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -35,19 +37,15 @@ function sourceById(id: string): Author | undefined {
   return authors.find((author) => author.id === id);
 }
 
-function picture(
-  name: "awakening" | "seed",
-  alt: string,
-  className: string,
-): HTMLElement {
+function dawnPicture(className: string): HTMLElement {
   const figure = el("picture", className);
   const webp = document.createElement("source");
   webp.type = "image/webp";
-  webp.srcset = `/images/${name}-780.webp 780w, /images/${name}.webp 1280w`;
-  webp.sizes = "100vw";
+  webp.srcset = "/images/dawn-780.webp 780w, /images/dawn.webp 1280w";
+  webp.sizes = "(min-width: 800px) 72rem, 100vw";
   const img = el("img");
-  img.src = `/images/${name}.jpg`;
-  img.alt = alt;
+  img.src = "/images/dawn.jpg";
+  img.alt = dawnAlt;
   img.width = 1280;
   img.height = 720;
   img.decoding = "async";
@@ -117,8 +115,7 @@ function feedPosts(): Post[] {
       kicker: "Featured",
       title: lifePage.title,
       excerpt:
-        "A fiercer reading of Jesus: full life, edge, resilience, and the will to use what you were given.",
-      image: "seed",
+        "Jesus as a teacher of full, vibrant living: joy, strength, resilience, and using what you were given.",
     },
     {
       href: "/bible.html",
@@ -139,20 +136,6 @@ function feedPosts(): Post[] {
 
 function renderPost(post: Post, featured = false): HTMLElement {
   const article = el("article", featured ? "post post-featured" : "post");
-  if (post.image) {
-    const link = el("a", "post-image");
-    link.href = post.href;
-    link.append(
-      picture(
-        post.image,
-        post.image === "seed"
-          ? "A seed of light bursting into gold and crimson branching light"
-          : "A lone figure on a dark ridge facing a rising golden sphere",
-        "post-picture",
-      ),
-    );
-    article.append(link);
-  }
   const body = el("div", "post-body");
   body.append(el("p", "kicker", post.kicker));
   const title = el("h2");
@@ -171,30 +154,24 @@ function renderPost(post: Post, featured = false): HTMLElement {
 function renderHome(): HTMLElement {
   const wrap = el("div", "home");
   const hero = el("section", "hero");
-  hero.append(
-    picture(
-      "awakening",
-      "A lone figure on a dark ridge facing a rising golden sphere of light",
-      "hero-picture",
-    ),
-  );
+  const media = el("div", "hero-media");
+  media.append(dawnPicture("hero-picture"));
   const copy = el("div", "hero-copy");
-  copy.append(el("p", "kicker", "The blog"));
-  copy.append(el("h1", undefined, "Wake up to the life already in you."));
+  copy.append(el("p", "kicker", "A quiet beginning"));
+  copy.append(el("h1", undefined, "The life in you is already beginning."));
   copy.append(
     el(
       "p",
       "lede",
-      "Passages on the kingdom within, gathered for strength, clarity, and a life used all the way.",
+      "Passages on the kingdom within, gathered for clarity, courage, and a fuller way of living.",
     ),
   );
-  hero.append(copy);
+  hero.append(media, copy);
   wrap.append(hero);
 
   const main = el("main", "feed");
-  main.append(el("p", "feed-label", "Latest posts"));
-  const posts = feedPosts();
-  posts.forEach((post, index) => {
+  main.append(el("p", "feed-label", "Posts"));
+  feedPosts().forEach((post, index) => {
     main.append(renderPost(post, index === 0));
   });
   wrap.append(main);
@@ -205,12 +182,15 @@ function renderArticleShell(
   kicker: string,
   title: string,
   lede: string,
-  image: "awakening" | "seed",
-  alt: string,
+  withDawn = false,
 ): { main: HTMLElement; body: HTMLElement } {
   const main = el("main", "article");
   const hero = el("header", "article-hero");
-  hero.append(picture(image, alt, "article-picture"));
+  if (withDawn) {
+    const media = el("div", "article-media");
+    media.append(dawnPicture("article-picture"));
+    hero.append(media);
+  }
   const intro = el("div", "article-intro");
   intro.append(el("p", "kicker", kicker));
   intro.append(el("h1", undefined, title));
@@ -226,8 +206,6 @@ function renderAuthorPage(author: Author): HTMLElement {
     author.id === "bible" ? "Scripture" : "Source",
     author.name,
     author.intro,
-    "awakening",
-    "A lone figure on a dark ridge facing a rising golden sphere of light",
   );
   author.passages.forEach((passage, index) => {
     body.append(renderPassage(passage, index));
@@ -268,8 +246,7 @@ function renderLife(): HTMLElement {
     lifePage.kicker,
     lifePage.title,
     lifePage.intro,
-    "seed",
-    "A seed of light bursting into gold and crimson branching light",
+    true,
   );
   main.classList.add("life");
 

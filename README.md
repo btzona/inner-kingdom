@@ -1,6 +1,6 @@
 # The Kingdom Within
 
-A dark editorial blog of quotes and short passages on the inward teachings of Jesus.
+A light editorial blog of quotes and short passages on the inward teachings of Jesus.
 
 ## Pages
 

@@ -15,7 +15,7 @@ export const authors: Author[] = [
     id: "bible",
     name: "Core Bible Passages",
     intro:
-      "These are the raw, contemplative, metaphysical stretches of the Bible, stripped of church rules and biography. They point to inward seeing, the kingdom already present, and union with God.",
+      "Contemplative passages on inward seeing, the kingdom already present, and a life joined with God.",
     passages: [
       {
         text: "Blessed are the poor in spirit, for theirs is the Kingdom of Heaven.",
