@@ -4,6 +4,14 @@ import { lifePage } from "./data/life";
 
 type PageId = "home" | "sources" | "bible" | "life" | string;
 
+type Post = {
+  href: string;
+  kicker: string;
+  title: string;
+  excerpt: string;
+  image?: "awakening" | "seed";
+};
+
 const root = document.querySelector<HTMLElement>("#app");
 if (!root) {
   throw new Error("Missing #app root");
@@ -27,30 +35,55 @@ function sourceById(id: string): Author | undefined {
   return authors.find((author) => author.id === id);
 }
 
+function picture(
+  name: "awakening" | "seed",
+  alt: string,
+  className: string,
+): HTMLElement {
+  const figure = el("picture", className);
+  const webp = document.createElement("source");
+  webp.type = "image/webp";
+  webp.srcset = `/images/${name}-780.webp 780w, /images/${name}.webp 1280w`;
+  webp.sizes = "100vw";
+  const img = el("img");
+  img.src = `/images/${name}.jpg`;
+  img.alt = alt;
+  img.width = 1280;
+  img.height = 720;
+  img.decoding = "async";
+  figure.append(webp, img);
+  return figure;
+}
+
 function renderHeader(current: PageId): HTMLElement {
   const header = el("header", "site-header");
-  const brand = el("a", "brand");
+  const bar = el("div", "header-bar");
+  const brand = el("a", "brand", "The Kingdom Within");
   brand.href = "/";
-  brand.append(el("span", "brand-mark"), el("span", "brand-name", "The Kingdom Within"));
 
   const nav = el("nav", "site-nav");
   nav.setAttribute("aria-label", "Primary");
   const links: Array<[string, string, PageId]> = [
     ["/", "Home", "home"],
     ["/life.html", "Life, Abundantly", "life"],
-    ["/bible.html", "Core Bible Passages", "bible"],
+    ["/bible.html", "Bible", "bible"],
     ["/sources.html", "Sources", "sources"],
   ];
   for (const [href, label, id] of links) {
     const link = el("a", undefined, label);
     link.href = href;
-    if (current === id || (id === "sources" && authors.some((author) => author.id === current && author.id !== "bible"))) {
+    if (
+      current === id ||
+      (id === "sources" &&
+        authors.some((author) => author.id === current && author.id !== "bible"))
+    ) {
       link.setAttribute("aria-current", "page");
     }
     nav.append(link);
   }
 
-  header.append(brand, nav);
+  bar.append(brand, nav);
+  header.append(bar);
   return header;
 }
 
@@ -76,111 +109,169 @@ function renderPassage(passage: Passage, index: number): HTMLElement {
   return article;
 }
 
-function renderAuthorPage(author: Author): HTMLElement {
-  const main = el("main", "page");
-  const intro = el("header", "page-intro");
-  intro.append(el("p", "kicker", author.id === "bible" ? "Scripture" : "Source"));
-  intro.append(el("h1", undefined, author.name));
-  intro.append(el("p", "lede", author.intro));
-  main.append(intro);
-  author.passages.forEach((passage, index) => {
-    main.append(renderPassage(passage, index));
-  });
-  return main;
+function feedPosts(): Post[] {
+  const bible = sourceById("bible");
+  return [
+    {
+      href: "/life.html",
+      kicker: "Featured",
+      title: lifePage.title,
+      excerpt:
+        "A fiercer reading of Jesus: full life, edge, resilience, and the will to use what you were given.",
+      image: "seed",
+    },
+    {
+      href: "/bible.html",
+      kicker: "Scripture",
+      title: bible?.name ?? "Core Bible Passages",
+      excerpt: bible?.intro ?? "",
+    },
+    ...authors
+      .filter((author) => author.id !== "bible")
+      .map((author) => ({
+        href: `/${author.id}.html`,
+        kicker: "Source",
+        title: author.name,
+        excerpt: author.intro,
+      })),
+  ];
+}
+
+function renderPost(post: Post, featured = false): HTMLElement {
+  const article = el("article", featured ? "post post-featured" : "post");
+  if (post.image) {
+    const link = el("a", "post-image");
+    link.href = post.href;
+    link.append(
+      picture(
+        post.image,
+        post.image === "seed"
+          ? "A seed of light bursting into gold and crimson branching light"
+          : "A lone figure on a dark ridge facing a rising golden sphere",
+        "post-picture",
+      ),
+    );
+    article.append(link);
+  }
+  const body = el("div", "post-body");
+  body.append(el("p", "kicker", post.kicker));
+  const title = el("h2");
+  const titleLink = el("a", undefined, post.title);
+  titleLink.href = post.href;
+  title.append(titleLink);
+  body.append(title);
+  body.append(el("p", "excerpt", post.excerpt));
+  const more = el("a", "read-more", "Read more");
+  more.href = post.href;
+  body.append(more);
+  article.append(body);
+  return article;
 }
 
 function renderHome(): HTMLElement {
-  const main = el("main", "page home");
-  const hero = el("header", "hero");
-  const heroCopy = el("div", "hero-copy");
-  heroCopy.append(el("p", "kicker", "A reading room"));
-  heroCopy.append(el("h1", undefined, "The inward teaching, read straight."));
+  const wrap = el("div", "home");
+  const hero = el("section", "hero");
   hero.append(
-    heroCopy,
+    picture(
+      "awakening",
+      "A lone figure on a dark ridge facing a rising golden sphere of light",
+      "hero-picture",
+    ),
+  );
+  const copy = el("div", "hero-copy");
+  copy.append(el("p", "kicker", "The blog"));
+  copy.append(el("h1", undefined, "Wake up to the life already in you."));
+  copy.append(
     el(
       "p",
       "lede",
-      "Quotes and passages on the kingdom within, the spark of the soul, and a life lived at full strength. Start with the page that matches what you need today.",
+      "Passages on the kingdom within, gathered for strength, clarity, and a life used all the way.",
     ),
   );
-  main.append(hero);
+  hero.append(copy);
+  wrap.append(hero);
 
-  const featured = el("section", "feature-band");
-  const featureLink = el("a", "feature-link");
-  featureLink.href = "/life.html";
-  featureLink.append(el("p", "kicker", "New"));
-  featureLink.append(el("h2", undefined, "Life, Abundantly"));
-  featureLink.append(
-    el(
-      "p",
-      undefined,
-      "A fiercer reading of Jesus: full life, edge, resilience, and the will to use what you were given.",
-    ),
-  );
-  featured.append(featureLink);
-  main.append(featured);
-
-  const list = el("ol", "index-list");
-  const entries: Array<[string, string, string]> = [
-    ["/bible.html", "Core Bible Passages", "Sermon on the Mount, John, the kingdom parables, Ecclesiastes, Psalms, and 1 John."],
-    ...authors
-      .filter((author) => author.id !== "bible")
-      .map((author) => [`/${author.id}.html`, author.name, author.intro] as [string, string, string]),
-  ];
-  entries.forEach(([href, title, blurb], index) => {
-    const item = el("li");
-    const link = el("a");
-    link.href = href;
-    link.append(el("span", "index-num", String(index + 1).padStart(2, "0")));
-    const copy = el("span", "index-copy");
-    copy.append(el("strong", undefined, title), el("span", undefined, blurb));
-    link.append(copy);
-    item.append(link);
-    list.append(item);
+  const main = el("main", "feed");
+  main.append(el("p", "feed-label", "Latest posts"));
+  const posts = feedPosts();
+  posts.forEach((post, index) => {
+    main.append(renderPost(post, index === 0));
   });
-  main.append(list);
+  wrap.append(main);
+  return wrap;
+}
+
+function renderArticleShell(
+  kicker: string,
+  title: string,
+  lede: string,
+  image: "awakening" | "seed",
+  alt: string,
+): { main: HTMLElement; body: HTMLElement } {
+  const main = el("main", "article");
+  const hero = el("header", "article-hero");
+  hero.append(picture(image, alt, "article-picture"));
+  const intro = el("div", "article-intro");
+  intro.append(el("p", "kicker", kicker));
+  intro.append(el("h1", undefined, title));
+  intro.append(el("p", "lede", lede));
+  hero.append(intro);
+  const body = el("div", "article-body");
+  main.append(hero, body);
+  return { main, body };
+}
+
+function renderAuthorPage(author: Author): HTMLElement {
+  const { main, body } = renderArticleShell(
+    author.id === "bible" ? "Scripture" : "Source",
+    author.name,
+    author.intro,
+    "awakening",
+    "A lone figure on a dark ridge facing a rising golden sphere of light",
+  );
+  author.passages.forEach((passage, index) => {
+    body.append(renderPassage(passage, index));
+  });
   return main;
 }
 
 function renderSources(): HTMLElement {
-  const main = el("main", "page");
-  const intro = el("header", "page-intro");
+  const main = el("main", "feed sources-feed");
+  const intro = el("header", "sources-intro");
   intro.append(el("p", "kicker", "Index"));
   intro.append(el("h1", undefined, "Sources"));
   intro.append(
     el(
       "p",
       "lede",
-      "Six readers of the inward teaching. Each page keeps the original passages and attributions.",
+      "Six readers of the inward teaching. Each post keeps the original passages and attributions.",
     ),
   );
   main.append(intro);
-
-  const list = el("ol", "index-list");
   authors
     .filter((author) => author.id !== "bible")
-    .forEach((author, index) => {
-      const item = el("li");
-      const link = el("a");
-      link.href = `/${author.id}.html`;
-      link.append(el("span", "index-num", String(index + 1).padStart(2, "0")));
-      const copy = el("span", "index-copy");
-      copy.append(el("strong", undefined, author.name), el("span", undefined, author.intro));
-      link.append(copy);
-      item.append(link);
-      list.append(item);
+    .forEach((author) => {
+      main.append(
+        renderPost({
+          href: `/${author.id}.html`,
+          kicker: "Source",
+          title: author.name,
+          excerpt: author.intro,
+        }),
+      );
     });
-  main.append(list);
   return main;
 }
 
 function renderLife(): HTMLElement {
-  const main = el("main", "page life");
-  const intro = el("header", "page-intro");
-  intro.append(el("p", "kicker", lifePage.kicker));
-  intro.append(el("h1", undefined, lifePage.title));
-  intro.append(el("p", "lede", lifePage.intro));
-  main.append(intro);
+  const { main, body } = renderArticleShell(
+    lifePage.kicker,
+    lifePage.title,
+    lifePage.intro,
+    "seed",
+    "A seed of light bursting into gold and crimson branching light",
+  );
+  main.classList.add("life");
 
   for (const section of lifePage.sections) {
     const block = el("section", "life-section");
@@ -194,7 +285,7 @@ function renderLife(): HTMLElement {
       }
       block.append(article);
     });
-    main.append(block);
+    body.append(block);
   }
   return main;
 }
@@ -212,7 +303,7 @@ function render(): void {
   } else {
     const author = sourceById(page);
     if (!author) {
-      const missing = el("main", "page");
+      const missing = el("main", "feed");
       missing.append(el("h1", undefined, "Page not found"));
       fragment.append(missing);
     } else {

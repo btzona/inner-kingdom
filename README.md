@@ -1,6 +1,6 @@
 # The Kingdom Within
 
-A multi-page reading room of quotes and short passages on the inward teachings of Jesus.
+A dark editorial blog of quotes and short passages on the inward teachings of Jesus.
 
 ## Pages
 
