@@ -103,6 +103,11 @@ img {
   box-shadow: inset 0 -2px 0 var(--gold);
 }
 
+.site-nav a.nav-feature {
+  background: #f4ead4;
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+
 .hero {
   padding: 1.1rem 0 0.4rem;
 }
@@ -270,6 +275,100 @@ cite {
   max-width: var(--measure);
 }
 
+.section-nav {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.2rem 0 0.8rem;
+  margin-bottom: 0.4rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.section-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.section-nav a[aria-current="page"] {
+  background: #f4ead4;
+  border-color: #e4d3a8;
+}
+
+.portrait {
+  margin: 1rem 0 0.4rem;
+  max-width: 16rem;
+}
+
+.portrait img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+  background: var(--bg-raise);
+}
+
+.portrait figcaption,
+.video figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.portrait figcaption a {
+  color: var(--sky-ink);
+}
+
+.video {
+  margin: 1rem 0 0.4rem;
+  max-width: 40rem;
+}
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: #1e2140;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.srf-links {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: var(--measure);
+}
+
+.srf-links li + li {
+  margin-top: 0.35rem;
+}
+
+.srf-links a {
+  color: var(--sky-ink);
+  font-weight: 600;
+}
+
+.srf .article-intro h1 {
+  max-width: 18ch;
+}
+
 .site-footer {
   padding: 0 0 2.4rem;
   color: var(--muted);
@@ -342,11 +441,24 @@ a:focus-visible {
 
   .site-nav {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.35rem;
     width: 100%;
   }
 
   .site-nav a {
     justify-content: center;
+    padding-inline: 0.35rem;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  .site-nav a:nth-child(1),
+  .site-nav a:nth-child(2) {
+    grid-column: span 3;
+  }
+
+  .site-nav a:nth-child(n + 3) {
+    grid-column: span 2;
   }
 }

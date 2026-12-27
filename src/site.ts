@@ -1,6 +1,14 @@
 import "./style.css";
 import { authors, type Author, type Passage } from "./data/authors";
 import { lifePage } from "./data/life";
+import {
+  srfNav,
+  srfPageById,
+  type SrfImage,
+  type SrfPage,
+  type SrfQuote,
+  type SrfVideo,
+} from "./data/srf";
 
 type PageId = "home" | "sources" | "bible" | "life" | string;
 
@@ -63,15 +71,18 @@ function renderHeader(current: PageId): HTMLElement {
   nav.setAttribute("aria-label", "Primary");
   const links: Array<[string, string, PageId]> = [
     ["/", "Home", "home"],
+    ["/self-realization.html", "Self-Realization", "self-realization"],
     ["/life.html", "Life, Abundantly", "life"],
     ["/bible.html", "Bible", "bible"],
     ["/sources.html", "Sources", "sources"],
   ];
+  const onSrf = srfNav.some((item) => item.id === current);
   for (const [href, label, id] of links) {
-    const link = el("a", undefined, label);
+    const link = el("a", id === "self-realization" ? "nav-feature" : undefined, label);
     link.href = href;
     if (
       current === id ||
+      (id === "self-realization" && onSrf) ||
       (id === "sources" &&
         authors.some((author) => author.id === current && author.id !== "bible"))
     ) {
@@ -111,8 +122,15 @@ function feedPosts(): Post[] {
   const bible = sourceById("bible");
   return [
     {
-      href: "/life.html",
+      href: "/self-realization.html",
       kicker: "Featured",
+      title: "Self-Realization",
+      excerpt:
+        "Paramahansa Yogananda and the path of Self-Realization Fellowship: the kingdom within, Kriya Yoga, and a life of meditation.",
+    },
+    {
+      href: "/life.html",
+      kicker: "Life",
       title: lifePage.title,
       excerpt:
         "Jesus as a teacher of full, vibrant living: joy, strength, resilience, and using what you were given.",
@@ -267,6 +285,97 @@ function renderLife(): HTMLElement {
   return main;
 }
 
+function renderSrfQuote(quote: SrfQuote, index: number): HTMLElement {
+  return renderPassage(quote, index);
+}
+
+function renderSrfImage(image: SrfImage): HTMLElement {
+  const figure = el("figure", "portrait");
+  const img = el("img");
+  img.src = image.src;
+  img.alt = image.alt;
+  img.width = image.width;
+  img.height = image.height;
+  img.loading = "lazy";
+  img.decoding = "async";
+  const caption = el("figcaption");
+  const credit = el("a", undefined, image.credit);
+  credit.href = image.creditHref;
+  credit.rel = "noopener noreferrer";
+  caption.append(credit);
+  figure.append(img, caption);
+  return figure;
+}
+
+function renderSrfVideo(video: SrfVideo): HTMLElement {
+  const figure = el("figure", "video");
+  const frame = el("div", "video-frame");
+  const iframe = document.createElement("iframe");
+  iframe.src = `https://www.youtube-nocookie.com/embed/${video.id}`;
+  iframe.title = video.title;
+  iframe.loading = "lazy";
+  iframe.allow =
+    "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.append(iframe);
+  const caption = el("figcaption", undefined, `${video.title} · ${video.teacher}`);
+  figure.append(frame, caption);
+  return figure;
+}
+
+function renderSectionNav(current: string): HTMLElement {
+  const nav = el("nav", "section-nav");
+  nav.setAttribute("aria-label", "Self-Realization");
+  for (const item of srfNav) {
+    const link = el("a", undefined, item.label);
+    link.href = item.href;
+    if (item.id === current) link.setAttribute("aria-current", "page");
+    nav.append(link);
+  }
+  return nav;
+}
+
+function renderSrfPage(pageData: SrfPage): HTMLElement {
+  const { main, body } = renderArticleShell(
+    pageData.kicker,
+    pageData.title,
+    pageData.lede,
+  );
+  main.classList.add("srf");
+  body.prepend(renderSectionNav(pageData.id));
+
+  for (const section of pageData.sections) {
+    const block = el("section", "life-section");
+    block.id = section.id;
+    block.append(el("h2", undefined, section.title));
+    for (const paragraph of section.paragraphs) {
+      block.append(el("p", "section-framing", paragraph));
+    }
+    if (section.image) block.append(renderSrfImage(section.image));
+    section.quotes?.forEach((quote, index) => {
+      block.append(renderSrfQuote(quote, index));
+    });
+    section.videos?.forEach((video) => {
+      block.append(renderSrfVideo(video));
+    });
+    if (section.links?.length) {
+      const list = el("ul", "srf-links");
+      for (const item of section.links) {
+        const li = el("li");
+        const link = el("a", undefined, item.label);
+        link.href = item.href;
+        if (item.href.startsWith("http")) link.rel = "noopener noreferrer";
+        li.append(link);
+        list.append(li);
+      }
+      block.append(list);
+    }
+    body.append(block);
+  }
+  return main;
+}
+
 function render(): void {
   const fragment = document.createDocumentFragment();
   fragment.append(renderHeader(page));
@@ -277,6 +386,8 @@ function render(): void {
     fragment.append(renderSources());
   } else if (page === "life") {
     fragment.append(renderLife());
+  } else if (srfPageById(page)) {
+    fragment.append(renderSrfPage(srfPageById(page)!));
   } else {
     const author = sourceById(page);
     if (!author) {

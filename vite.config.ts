@@ -12,6 +12,14 @@ const pages = [
   "yogananda",
   "thomas",
   "philip",
+  "self-realization",
+  "yoga-of-jesus",
+  "lineage",
+  "after-yogananda",
+  "watch",
+  "read-free",
+  "mans-eternal-quest",
+  "practice",
 ];
 
 export default defineConfig({
